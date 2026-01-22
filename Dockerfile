@@ -1,18 +1,13 @@
-# Usamos una imagen oficial de Playwright (ya trae los navegadores y Python)
-FROM mcr.microsoft.complaywrightpythonv1.40.0-jammy
+# IMAGEN CORREGIDA (Con las barras y los dos puntos bien puestos)
+FROM mcr.microsoft.com/playwright/python:v1.40.0-jammy
 
-# Creamos la carpeta de trabajo
-WORKDIR app
+WORKDIR /app
 
-# Copiamos tus archivos al servidor
 COPY . .
 
-# Instalamos las librerías
 RUN pip install -r requirements.txt
 
-# Instalamos las dependencias del navegador
 RUN playwright install chromium
 RUN playwright install-deps
 
-# Ejecutamos el bot (sin buffering para ver los logs al momento)
-CMD [python, -u, wallabot.py]
+CMD ["python", "-u", "wallabot.py"]
